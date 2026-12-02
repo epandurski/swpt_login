@@ -867,10 +867,18 @@ msgstr ""
 "%(change_password_page)s\n"
 
 #: templates/login.html
+#: templates/enter_password.html
+#: templates/change_email_login.html
+#: templates/delete_account_login.html
+#: templates/confirm_account_deletion.html
 msgid "Show password"
 msgstr "Показване на паролата"
 
 #: templates/login.html
+#: templates/enter_password.html
+#: templates/change_email_login.html
+#: templates/delete_account_login.html
+#: templates/confirm_account_deletion.html
 msgid "Hide password"
 msgstr "Скриване на паролата"
 

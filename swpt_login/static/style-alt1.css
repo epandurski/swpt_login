@@ -152,6 +152,8 @@ input[type=password]{
     margin:0px;
     outline: none;
     width: 100%;
+    min-height: 44px;
+    font-size: 18px;
 }
 input[type=checkbox]{
     -webkit-appearance: none;

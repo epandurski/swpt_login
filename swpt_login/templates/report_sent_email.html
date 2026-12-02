@@ -5,8 +5,9 @@
   <p class="email-message-icon"></p>
   <p>
     {% trans email='<strong class="email">{}</strong>'.format(email)|safe %}
-      An email has been sent to {{email}}. Please check your inbox,
-      and click on the link provided there.
+      An email has been sent to {{email}}. Please check your inbox and
+      click the link in the email. If you don’t see it,
+      <strong>check your spam folder too</strong>.
     {% endtrans %}
   </p>
   {% with login_challenge=request.args.login_challenge %}

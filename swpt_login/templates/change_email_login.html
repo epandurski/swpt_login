@@ -1,4 +1,10 @@
 {% extends "form.html" %}
+{% from "_password_visibility.html" import visibility_button %}
+
+{% block head %}
+  {{ super() }}
+  <script defer src="{{url_for('.static', filename='password-visibility-toggle.js', version=config.VERSION)}}"></script>
+{% endblock head %}
 
 {% block form_header %}
   {% trans %}Change Email Address{% endtrans %}
@@ -19,12 +25,18 @@
     </p>
     <p>
       <label for="password">{% trans %}Password{% endtrans %}</label>
-      <input id="password"
-             name="password"
-             type="password"
-             placeholder="{% trans %}Enter your password{% endtrans %}"
-             required
-             >
+      <span class="password-visibility-field">
+        <input id="password"
+               name="password"
+               type="password"
+               autocomplete="current-password"
+               autocapitalize="none"
+               spellcheck="false"
+               placeholder="{% trans %}Enter your password{% endtrans %}"
+               required
+               >
+        {{ visibility_button('password', _('Show password'), _('Hide password')) }}
+      </span>
     </p>
     {% include '_altcha.html' %}
     <p>

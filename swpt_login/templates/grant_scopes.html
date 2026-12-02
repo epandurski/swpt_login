@@ -60,9 +60,9 @@
     {% endif %}
 
     <p class="form-comment">
-      {% trans client_name=client.client_name %}
+      {% trans client_name=client.client_name, site_title=config['SITE_TITLE'] %}
         <strong>{{ client_name }}</strong> requires your approval to
-        be allowed to do the things listed above. Before granting
+        be allowed to do the things listed above in {{ site_title }}. Before granting
         these permissions, make sure that you understand the
         consequences.
       {% endtrans %}

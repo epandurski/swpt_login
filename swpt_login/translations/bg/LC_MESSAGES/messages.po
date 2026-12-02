@@ -866,6 +866,30 @@ msgstr ""
 "\n"
 "%(change_password_page)s\n"
 
+#: templates/login.html
+msgid "Show password"
+msgstr "Показване на паролата"
+
+#: templates/login.html
+msgid "Hide password"
+msgstr "Скриване на паролата"
+
+#: templates/choose_password.html
+msgid "Show new password"
+msgstr "Показване на новата парола"
+
+#: templates/choose_password.html
+msgid "Hide new password"
+msgstr "Скриване на новата парола"
+
+#: templates/choose_password.html
+msgid "Show repeated password"
+msgstr "Показване на повторно въведената парола"
+
+#: templates/choose_password.html
+msgid "Hide repeated password"
+msgstr "Скриване на повторно въведената парола"
+
 #~ msgid "About"
 #~ msgstr "За нас"
 

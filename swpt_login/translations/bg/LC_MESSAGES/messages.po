@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-07-18 15:27+0300\n"
+"POT-Creation-Date: 2026-12-02 22:00+0200\n"
 "PO-Revision-Date: 2026-03-03 14:02+0200\n"
 "Last-Translator: Evgeni Pandurski <epandurski@gmai.com>\n"
 "Language: bg\n"
@@ -19,38 +19,38 @@ msgstr ""
 msgid "You did not solve the \"I am human\" challenge."
 msgstr "Не сте решили \"Аз съм човек\" пъзела."
 
-#: emails.py:36 templates/report_email_change_failure.html:4
+#: emails.py:41 templates/report_email_change_failure.html:4
 msgid "Duplicate Registration"
 msgstr "Съществуваща регистрация"
 
-#: emails.py:51 routes.py:424
+#: emails.py:56 routes.py:447
 msgid "Change Account Password"
 msgstr "Смяна на потребителска парола"
 
-#: emails.py:66
+#: emails.py:71
 msgid "Changed Account Password"
 msgstr "Променена потребителска парола"
 
-#: emails.py:81 routes.py:422
+#: emails.py:86 routes.py:445
 msgid "Create a New Account"
 msgstr "Регистрация на нов потребител"
 
-#: emails.py:99
+#: emails.py:104
 #, python-format
 msgid "New login from %(user_agent)s"
 msgstr "Ново влизане от %(user_agent)s"
 
-#: emails.py:113 emails.py:128 routes.py:742
-#: templates/change_email_login.html:4 templates/choose_new_email.html:4
+#: emails.py:118 emails.py:133 routes.py:765
+#: templates/change_email_login.html:10 templates/choose_new_email.html:4
 msgid "Change Email Address"
 msgstr "Промяна на имейл адрес"
 
-#: emails.py:143 routes.py:820 routes.py:867
+#: emails.py:148 routes.py:843 routes.py:890
 msgid "Change Recovery Code"
 msgstr "Промяна на кода за възстановяване"
 
-#: emails.py:163 templates/confirm_account_deletion.html:4
-#: templates/confirm_account_deletion.html:43
+#: emails.py:168 templates/confirm_account_deletion.html:10
+#: templates/confirm_account_deletion.html:55
 msgid "Delete Account"
 msgstr "Изтриване на регистрация"
 
@@ -59,41 +59,41 @@ msgstr "Изтриване на регистрация"
 msgid "Too many requests from %(remote_ip)s."
 msgstr "Твърде много заявки от %(remote_ip)s."
 
-#: routes.py:352 routes.py:636 routes.py:797
+#: routes.py:375 routes.py:659 routes.py:820
 msgid "The email address is invalid."
 msgstr "Имейл адреса е невалиден."
 
-#: routes.py:466
+#: routes.py:489
 #, python-format
 msgid "The password should have at least %(num)s characters."
 msgstr "Паролата трябва да съдръжа поне %(num)s символа."
 
-#: routes.py:473
+#: routes.py:496
 #, python-format
 msgid "The password should have at most %(num)s characters."
 msgstr "Паролата не трябва да съдържа повече от %(num)s символа."
 
-#: routes.py:478
+#: routes.py:501
 msgid "Passwords do not match."
 msgstr "Паролите не съвпадат."
 
-#: routes.py:484 routes.py:642
+#: routes.py:507 routes.py:665
 msgid "Incorrect recovery code"
 msgstr "Грешен код за възстановяване"
 
-#: routes.py:609 routes.py:926 routes.py:1123
+#: routes.py:632 routes.py:949 routes.py:1146
 msgid "Incorrect email or password"
 msgstr "Грешен имейл или парола"
 
-#: routes.py:738 routes.py:863 routes.py:979
+#: routes.py:761 routes.py:886 routes.py:1002
 msgid "Incorrect password"
 msgstr "Грешна парола"
 
-#: routes.py:958
+#: routes.py:981
 msgid "You have not confirmed the deletion of your account."
 msgstr "Не сте потвърдили изтриването на вашата регистрация."
 
-#: routes.py:1171
+#: routes.py:1194
 msgid "Invalid verification code"
 msgstr "Грешен код за потвърждение"
 
@@ -198,30 +198,44 @@ msgstr ""
 "адрес\n"
 "няма да бъде променен, ако не кликнете върху горната връзка.\n"
 
-#: templates/change_email_login.html:10
+#: templates/change_email_login.html:16
 msgid "Old email"
 msgstr "Стар имейл"
 
-#: templates/change_email_login.html:15
+#: templates/change_email_login.html:21
 msgid "Enter your old email"
 msgstr "Въведете вашия стар имейл"
 
-#: templates/change_email_login.html:21 templates/choose_password.html:24
-#: templates/confirm_account_deletion.html:33
-#: templates/delete_account_login.html:21 templates/enter_password.html:8
-#: templates/login.html:21
+#: templates/change_email_login.html:27 templates/choose_password.html:30
+#: templates/confirm_account_deletion.html:39
+#: templates/delete_account_login.html:27 templates/enter_password.html:14
+#: templates/login.html:27
 msgid "Password"
 msgstr "Парола"
 
-#: templates/change_email_login.html:25
-#: templates/confirm_account_deletion.html:37
-#: templates/delete_account_login.html:25 templates/enter_password.html:12
-#: templates/login.html:25
+#: templates/change_email_login.html:35
+#: templates/confirm_account_deletion.html:47
+#: templates/delete_account_login.html:35 templates/enter_password.html:22
+#: templates/login.html:35
 msgid "Enter your password"
 msgstr "Въведете вашата парола"
 
-#: templates/change_email_login.html:31
-#: templates/enter_verification_code.html:27 templates/login.html:31
+#: templates/change_email_login.html:38
+#: templates/confirm_account_deletion.html:50
+#: templates/delete_account_login.html:38 templates/enter_password.html:25
+#: templates/login.html:38
+msgid "Show password"
+msgstr "Показване на паролата"
+
+#: templates/change_email_login.html:38
+#: templates/confirm_account_deletion.html:50
+#: templates/delete_account_login.html:38 templates/enter_password.html:25
+#: templates/login.html:38
+msgid "Hide password"
+msgstr "Скриване на паролата"
+
+#: templates/change_email_login.html:43
+#: templates/enter_verification_code.html:27 templates/login.html:43
 msgid "Log in"
 msgstr "Вход"
 
@@ -304,11 +318,11 @@ msgstr ""
 "възстановяване няма да бъде променен, ако не кликнете върху горната "
 "връзка.\n"
 
-#: templates/choose_new_email.html:11 templates/choose_password.html:11
+#: templates/choose_new_email.html:11 templates/choose_password.html:17
 msgid "Recovery code"
 msgstr "Код за възстановяване"
 
-#: templates/choose_new_email.html:16 templates/choose_password.html:16
+#: templates/choose_new_email.html:16 templates/choose_password.html:22
 msgid "Enter your recovery code"
 msgstr "Въведете вашия код за възстановяване"
 
@@ -320,29 +334,45 @@ msgstr "Нов имейл"
 msgid "Enter your new email"
 msgstr "Въведете вашия нов имейл"
 
-#: templates/choose_new_email.html:40 templates/choose_password.html:51
-#: templates/enter_password.html:18
+#: templates/choose_new_email.html:40 templates/choose_password.html:69
+#: templates/enter_password.html:30
 msgid "Submit"
 msgstr "Изпрати"
 
-#: templates/choose_password.html:4
+#: templates/choose_password.html:10
 msgid "Choose Password"
 msgstr "Изберете парола"
 
-#: templates/choose_password.html:28
+#: templates/choose_password.html:38
 #, python-format
 msgid "%(num)s characters at least"
 msgstr "Поне %(num)s символа"
 
-#: templates/choose_password.html:34
+#: templates/choose_password.html:42
+msgid "Show new password"
+msgstr "Показване на новата парола"
+
+#: templates/choose_password.html:42
+msgid "Hide new password"
+msgstr "Скриване на новата парола"
+
+#: templates/choose_password.html:46
 msgid "Re-type password"
 msgstr "Паролата отново"
 
-#: templates/choose_password.html:38
+#: templates/choose_password.html:54
 msgid "Enter the password again"
 msgstr "Напишете паролата отново"
 
-#: templates/choose_password.html:44
+#: templates/choose_password.html:58
+msgid "Show repeated password"
+msgstr "Показване на повторно въведената парола"
+
+#: templates/choose_password.html:58
+msgid "Hide repeated password"
+msgstr "Скриване на повторно въведената парола"
+
+#: templates/choose_password.html:62
 msgid ""
 "\n"
 "        It is highly recommended that the password you choose\n"
@@ -356,7 +386,7 @@ msgstr ""
 "на вашия имейл акаунт!\n"
 "     "
 
-#: templates/confirm_account_deletion.html:10
+#: templates/confirm_account_deletion.html:16
 msgid ""
 "\n"
 "        <strong>Warning:</strong> Be careful! If you decide to proceed\n"
@@ -369,11 +399,11 @@ msgstr ""
 "вашата регистрация, заедно със всичките ваши пари свързани с нея, ще "
 "бъдат безвъзвратно загубени."
 
-#: templates/confirm_account_deletion.html:17
+#: templates/confirm_account_deletion.html:23
 msgid "Confirmation"
 msgstr "Потвърждение"
 
-#: templates/confirm_account_deletion.html:26
+#: templates/confirm_account_deletion.html:32
 msgid ""
 "\n"
 "          Yes, I understand the consequences. I do want my account to\n"
@@ -440,21 +470,21 @@ msgstr ""
 "\n"
 "%(change_password_page)s\n"
 
-#: templates/delete_account_login.html:4
+#: templates/delete_account_login.html:10
 msgid "Delete Your Account"
 msgstr "Изтриване на регистрация"
 
-#: templates/delete_account_login.html:10 templates/login.html:10
+#: templates/delete_account_login.html:16 templates/login.html:16
 #: templates/signup.html:8
 msgid "Email"
 msgstr "Имейл адрес"
 
-#: templates/delete_account_login.html:15 templates/login.html:15
+#: templates/delete_account_login.html:21 templates/login.html:21
 #: templates/signup.html:13
 msgid "Enter your email"
 msgstr "Въведете своя имейл адрес"
 
-#: templates/delete_account_login.html:31 templates/signup.html:24
+#: templates/delete_account_login.html:43 templates/signup.html:24
 msgid "Send me a secret link"
 msgstr "Изпрати ми тайна връзка"
 
@@ -495,7 +525,7 @@ msgstr "Код за потвърждение"
 msgid "Enter the verification code"
 msgstr "Въведете кода за потвърждение"
 
-#: templates/enter_verification_code.html:34 templates/login.html:45
+#: templates/enter_verification_code.html:34 templates/login.html:57
 msgid "Lost access to your email?"
 msgstr "Изгубен достъп до имeйл?"
 
@@ -587,15 +617,16 @@ msgstr ""
 msgid ""
 "\n"
 "        <strong>%(client_name)s</strong> requires your approval to\n"
-"        be allowed to do the things listed above in %(site_title)s. Before granting\n"
+"        be allowed to do the things listed above in %(site_title)s. "
+"Before granting\n"
 "        these permissions, make sure that you understand the\n"
 "        consequences.\n"
 "      "
 msgstr ""
 "\n"
 "<strong>%(client_name)s</strong> иска вашето разрешение за да\n"
-"може да извършва по-горе изброените действия в %(site_title)s. Помислете преди да дадете "
-"вашето съгласие."
+"може да извършва по-горе изброените действия в %(site_title)s. Помислете "
+"преди да дадете вашето съгласие."
 
 #: templates/grant_scopes.html:71
 msgid "Grant the selected permisions"
@@ -605,27 +636,27 @@ msgstr "Дай разрешение"
 msgid "Want to revoke granted permissions?"
 msgstr "Искате да отмените дадено вече разрешение?"
 
-#: templates/login.html:4
+#: templates/login.html:10
 msgid "Login"
 msgstr "Вход"
 
-#: templates/login.html:41
+#: templates/login.html:53
 msgid "Create a new account"
 msgstr "Регистрация на нов потребител"
 
-#: templates/login.html:43
+#: templates/login.html:55
 msgid "Forgot password?"
 msgstr "Забравена парола?"
 
-#: templates/login.html:44
+#: templates/login.html:56
 msgid "Lost your recovery code?"
 msgstr "Изгубен код за възстановяване?"
 
-#: templates/login.html:46
+#: templates/login.html:58
 msgid "Delete your account"
 msgstr "Изтриване на регистрация"
 
-#: templates/login.html:47
+#: templates/login.html:59
 msgid "About us"
 msgstr "За нас"
 
@@ -865,38 +896,6 @@ msgstr ""
 "по-долу:\n"
 "\n"
 "%(change_password_page)s\n"
-
-#: templates/login.html
-#: templates/enter_password.html
-#: templates/change_email_login.html
-#: templates/delete_account_login.html
-#: templates/confirm_account_deletion.html
-msgid "Show password"
-msgstr "Показване на паролата"
-
-#: templates/login.html
-#: templates/enter_password.html
-#: templates/change_email_login.html
-#: templates/delete_account_login.html
-#: templates/confirm_account_deletion.html
-msgid "Hide password"
-msgstr "Скриване на паролата"
-
-#: templates/choose_password.html
-msgid "Show new password"
-msgstr "Показване на новата парола"
-
-#: templates/choose_password.html
-msgid "Hide new password"
-msgstr "Скриване на новата парола"
-
-#: templates/choose_password.html
-msgid "Show repeated password"
-msgstr "Показване на повторно въведената парола"
-
-#: templates/choose_password.html
-msgid "Hide repeated password"
-msgstr "Скриване на повторно въведената парола"
 
 #~ msgid "About"
 #~ msgstr "За нас"

@@ -62,13 +62,11 @@
     <p class="form-comment">
       {% trans client_name=client.client_name, site_title=config['SITE_TITLE'] %}
         <strong>{{ client_name }}</strong> requires your approval to
-        be allowed to do the things listed above in {{ site_title }}. Before granting
-        these permissions, make sure that you understand the
-        consequences.
+        be allowed to do the things listed above in {{ site_title }}.
       {% endtrans %}
     </p>
     <p>
-      <input type="submit" value="{% trans %}Grant the selected permisions{% endtrans %}">
+      <input type="submit" value="{% trans %}Grant permissions{% endtrans %}">
     </p>
   </form>
 {% endblock form_body %}

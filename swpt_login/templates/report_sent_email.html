@@ -6,8 +6,13 @@
   <p>
     {% trans email='<strong class="email">{}</strong>'.format(email)|safe %}
       An email has been sent to {{email}}. Please check your inbox and
-      click the link in the email. If you don’t see it,
-      <strong>check your spam folder too</strong>.
+      click the link in the email.
+    {% endtrans %}
+  </p>
+  <p>
+    {% trans %}
+      <strong>Important:</strong> If you don’t see the email in your
+      inbox, check your spam folder.
     {% endtrans %}
   </p>
   {% with login_challenge=request.args.login_challenge %}

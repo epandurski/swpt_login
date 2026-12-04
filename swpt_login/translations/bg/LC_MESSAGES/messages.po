@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-02 22:45+0200\n"
+"POT-Creation-Date: 2026-12-04 15:59+0200\n"
 "PO-Revision-Date: 2026-03-03 14:02+0200\n"
 "Last-Translator: Evgeni Pandurski <epandurski@gmai.com>\n"
 "Language: bg\n"
@@ -235,7 +235,7 @@ msgid "Hide password"
 msgstr "Скриване на паролата"
 
 #: templates/change_email_login.html:43
-#: templates/enter_verification_code.html:27 templates/login.html:43
+#: templates/enter_verification_code.html:33 templates/login.html:43
 msgid "Log in"
 msgstr "Вход"
 
@@ -518,14 +518,26 @@ msgstr ""
 " "
 
 #: templates/enter_verification_code.html:16
+#: templates/report_sent_email.html:13
+msgid ""
+"\n"
+"      <strong>Important:</strong> If you don’t see the email in your\n"
+"      inbox, check your spam folder.\n"
+"    "
+msgstr ""
+"\n"
+"<strong>Важно:</strong> Ако не виждате съобщението във входящата си\n"
+"поща, проверете папката за спам.\n"
+
+#: templates/enter_verification_code.html:22
 msgid "Verification code"
 msgstr "Код за потвърждение"
 
-#: templates/enter_verification_code.html:21
+#: templates/enter_verification_code.html:27
 msgid "Enter the verification code"
 msgstr "Въведете кода за потвърждение"
 
-#: templates/enter_verification_code.html:34 templates/login.html:57
+#: templates/enter_verification_code.html:40 templates/login.html:57
 msgid "Lost access to your email?"
 msgstr "Изгубен достъп до имeйл?"
 
@@ -617,22 +629,18 @@ msgstr ""
 msgid ""
 "\n"
 "        <strong>%(client_name)s</strong> requires your approval to\n"
-"        be allowed to do the things listed above in %(site_title)s. "
-"Before granting\n"
-"        these permissions, make sure that you understand the\n"
-"        consequences.\n"
+"        be allowed to do the things listed above in %(site_title)s.\n"
 "      "
 msgstr ""
 "\n"
 "<strong>%(client_name)s</strong> иска вашето разрешение за да\n"
-"може да извършва по-горе изброените действия в %(site_title)s. Помислете "
-"преди да дадете вашето съгласие."
+"може да извършва по-горе изброените действия в %(site_title)s.\n"
 
-#: templates/grant_scopes.html:71
-msgid "Grant the selected permisions"
+#: templates/grant_scopes.html:69
+msgid "Grant permissions"
 msgstr "Дай разрешение"
 
-#: templates/grant_scopes.html:80
+#: templates/grant_scopes.html:78
 msgid "Want to revoke granted permissions?"
 msgstr "Искате да отмените дадено вече разрешение?"
 
@@ -784,16 +792,14 @@ msgstr "Изпратен имейл"
 msgid ""
 "\n"
 "      An email has been sent to %(email)s. Please check your inbox and\n"
-"      click the link in the email. If you don’t see it,\n"
-"      <strong>check your spam folder too</strong>.\n"
+"      click the link in the email.\n"
 "    "
 msgstr ""
 "\n"
 "Изпратихме съобщение на %(email)s. Моля проверете входящите си съобщения\n"
-"и кликнете върху връзката, която ви изпратихме. Ако не я намирате,\n"
-"<strong>проверете и папката за спам</strong>.\n"
+"и кликнете върху връзката, която ви изпратихме.\n"
 
-#: templates/report_sent_email.html:16
+#: templates/report_sent_email.html:21
 msgid "Go to the login page"
 msgstr "Към страницата за вход"
 
@@ -929,4 +935,7 @@ msgstr ""
 
 #~ msgid "Incorrect captcha solution."
 #~ msgstr "Неправилно решение на captcha-та"
+
+#~ msgid "Grant the selected permisions"
+#~ msgstr "Дай разрешение"
 

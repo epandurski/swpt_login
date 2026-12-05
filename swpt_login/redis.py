@@ -156,7 +156,7 @@ class ExceededValueLimitError(Exception):
 class LoginVerificationRequest(RedisSecretHashRecord):
     EXPIRATION_SECONDS_CONFIG_FIELD = "LOGIN_VERIFICATION_CODE_EXPIRATION_SECONDS"
     REDIS_PREFIX = "vcode:"
-    ENTRIES = ["user_id", "code", "challenge_id", "email"]
+    ENTRIES = ["user_id", "code", "challenge_id", "email", "purpose"]
 
     @classmethod
     def create(cls, **data):

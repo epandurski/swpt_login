@@ -135,8 +135,11 @@ class ConsentRequest:
         self.fetch_url = urljoin(base_url, "consent")
         self.accept_url = urljoin(base_url, "consent/accept")
 
-    def fetch(self):
-        """Return the consentRequest dict, or `None` if no consent is required."""
+    def fetch(self, *, include_skipped=False):
+        """Return the consentRequest dict, or `None` if no consent is required.
+
+        Set include_skipped to retrieve the data even when consent is skipped.
+        """
 
         r = requests_session.get(
             url=self.fetch_url,
@@ -145,7 +148,7 @@ class ConsentRequest:
         )
         r.raise_for_status()
         fetched_data = r.json()
-        return None if fetched_data["skip"] else fetched_data
+        return None if fetched_data["skip"] and not include_skipped else fetched_data
 
     def accept(self, grant_scope, remember=False, remember_for=0):
         """Approve the request, return an URL to redirect to."""

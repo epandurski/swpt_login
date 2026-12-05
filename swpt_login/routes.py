@@ -1240,9 +1240,8 @@ def revoke_granted_access():
         consent_request = hydra.ConsentRequest(
             request.args.get("consent_challenge", "")
         )
-        consent_data = consent_request.fetch()
-        if consent_data:
-            hydra.revoke_consent_sessions(consent_data["subject"])
+        consent_data = consent_request.fetch(include_skipped=True)
+        hydra.revoke_consent_sessions(consent_data["subject"])
 
         return render_template("report_revoke_granted_access_success.html")
 

@@ -610,6 +610,7 @@ def change_email_login():
                     user_id=user.user_id,
                     email=old_email,
                     challenge_id=request.args.get("login_challenge", ""),
+                    purpose="CE",
                 )
             except LoginVerificationRequest.ExceededMaxAttempts:
                 abort(403)
@@ -648,7 +649,7 @@ def choose_new_email(secret):
     """
 
     verification_request = LoginVerificationRequest.from_secret(secret)
-    if not verification_request:
+    if not (verification_request and verification_request.purpose == "CE"):
         return render_template("report_expired_link.html")
 
     if request.method == "POST":
@@ -928,6 +929,7 @@ def delete_account_login():
                     user_id=user.user_id,
                     email=email,
                     challenge_id=request.args.get("login_challenge", ""),
+                    purpose="DA",
                 )
             except LoginVerificationRequest.ExceededMaxAttempts:
                 abort(403)
@@ -971,7 +973,7 @@ def confirm_account_deletion(secret):
     """
 
     login_verification_request = LoginVerificationRequest.from_secret(secret)
-    if not login_verification_request:
+    if not (login_verification_request and login_verification_request.purpose == "DA"):
         return render_template("report_expired_link.html")
 
     confirmed_deletion = request.form.get("confirmed_deletion", "")
@@ -1121,6 +1123,7 @@ def login_form():
                     email=email,
                     code=verification_code,
                     challenge_id=login_request.challenge_id,
+                    purpose="LI",
                 )
             except LoginVerificationRequest.ExceededMaxAttempts:
                 abort(403)
@@ -1165,7 +1168,7 @@ def enter_verification_code():
     verification_cookie_hash = utils.calc_sha256(verification_cookie)
 
     lvr = LoginVerificationRequest.from_secret(verification_cookie_hash)
-    if not lvr:
+    if not (lvr and lvr.purpose == "LI"):
         return render_template("report_expired_link.html")
 
     if request.method == "POST":

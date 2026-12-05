@@ -1210,15 +1210,19 @@ def grant_consent():
     application to perform different classes of operations ("scopes").
     """
     consent_request = hydra.ConsentRequest(request.args.get("consent_challenge", ""))
-
-    if request.method == "POST":
-        granted_scopes = request.form.getlist("granted_scope")
-        return redirect(consent_request.accept(granted_scopes))
-
     consent_request_info = consent_request.fetch()
     requested_scopes = (
         consent_request_info["requested_scope"] if consent_request_info else []
     )
+
+    if request.method == "POST":
+        granted_scopes = request.form.getlist("granted_scope")
+        # Hydra has checked the requested scopes against the client's allowed
+        # scopes. Browser input must never expand that server-provided list.
+        if not set(granted_scopes).issubset(requested_scopes):
+            abort(400)
+        return redirect(consent_request.accept(granted_scopes))
+
     if len(requested_scopes) == 0:
         return redirect(consent_request.accept([]))
 

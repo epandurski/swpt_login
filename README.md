@@ -49,6 +49,11 @@ variables. Here are the most important settings with some random
 example values:
 
 ```shell
+# A secret key that will be used for securely signing the session
+# cookie. Set this to a long random string and do not share it with
+# anybody.
+SECRET_KEY=some-long-and-secret-string
+
 # Set this to the base URL of ORY Hydra's admin API. Note that Ory
 # Hydra 2.0 adds an "/admin/" prefix to all endpoints in the admin
 # API. Therefore, for Ory Hydra < 2.0, the value of HYDRA_ADMIN_URL

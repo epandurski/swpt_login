@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-05 23:35+0200\n"
+"POT-Creation-Date: 2026-12-07 13:24+0200\n"
 "PO-Revision-Date: 2026-03-03 14:02+0200\n"
 "Last-Translator: Evgeni Pandurski <epandurski@gmai.com>\n"
 "Language: bg\n"
@@ -206,7 +206,7 @@ msgstr "Стар имейл"
 msgid "Enter your old email"
 msgstr "Въведете вашия стар имейл"
 
-#: templates/change_email_login.html:27 templates/choose_password.html:30
+#: templates/change_email_login.html:27 templates/choose_password.html:33
 #: templates/confirm_account_deletion.html:39
 #: templates/delete_account_login.html:27 templates/enter_password.html:14
 #: templates/login.html:27
@@ -235,7 +235,7 @@ msgid "Hide password"
 msgstr "Скриване на паролата"
 
 #: templates/change_email_login.html:43
-#: templates/enter_verification_code.html:33 templates/login.html:43
+#: templates/enter_verification_code.html:36 templates/login.html:43
 msgid "Log in"
 msgstr "Вход"
 
@@ -322,19 +322,19 @@ msgstr ""
 msgid "Recovery code"
 msgstr "Код за възстановяване"
 
-#: templates/choose_new_email.html:16 templates/choose_password.html:22
+#: templates/choose_new_email.html:19 templates/choose_password.html:25
 msgid "Enter your recovery code"
 msgstr "Въведете вашия код за възстановяване"
 
-#: templates/choose_new_email.html:24
+#: templates/choose_new_email.html:27
 msgid "New email"
 msgstr "Нов имейл"
 
-#: templates/choose_new_email.html:29
+#: templates/choose_new_email.html:32
 msgid "Enter your new email"
 msgstr "Въведете вашия нов имейл"
 
-#: templates/choose_new_email.html:40 templates/choose_password.html:69
+#: templates/choose_new_email.html:43 templates/choose_password.html:72
 #: templates/enter_password.html:30
 msgid "Submit"
 msgstr "Изпрати"
@@ -343,36 +343,36 @@ msgstr "Изпрати"
 msgid "Choose Password"
 msgstr "Изберете парола"
 
-#: templates/choose_password.html:38
+#: templates/choose_password.html:41
 #, python-format
 msgid "%(num)s characters at least"
 msgstr "Поне %(num)s символа"
 
-#: templates/choose_password.html:42
+#: templates/choose_password.html:45
 msgid "Show new password"
 msgstr "Показване на новата парола"
 
-#: templates/choose_password.html:42
+#: templates/choose_password.html:45
 msgid "Hide new password"
 msgstr "Скриване на новата парола"
 
-#: templates/choose_password.html:46
+#: templates/choose_password.html:49
 msgid "Re-type password"
 msgstr "Паролата отново"
 
-#: templates/choose_password.html:54
+#: templates/choose_password.html:57
 msgid "Enter the password again"
 msgstr "Напишете паролата отново"
 
-#: templates/choose_password.html:58
+#: templates/choose_password.html:61
 msgid "Show repeated password"
 msgstr "Показване на повторно въведената парола"
 
-#: templates/choose_password.html:58
+#: templates/choose_password.html:61
 msgid "Hide repeated password"
 msgstr "Скриване на повторно въведената парола"
 
-#: templates/choose_password.html:62
+#: templates/choose_password.html:65
 msgid ""
 "\n"
 "        It is highly recommended that the password you choose\n"
@@ -533,11 +533,11 @@ msgstr ""
 msgid "Verification code"
 msgstr "Код за потвърждение"
 
-#: templates/enter_verification_code.html:27
+#: templates/enter_verification_code.html:30
 msgid "Enter the verification code"
 msgstr "Въведете кода за потвърждение"
 
-#: templates/enter_verification_code.html:40 templates/login.html:57
+#: templates/enter_verification_code.html:43 templates/login.html:57
 msgid "Lost access to your email?"
 msgstr "Изгубен достъп до имeйл?"
 

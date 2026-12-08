@@ -648,8 +648,12 @@ def choose_new_email(secret):
     includes a CAPCHA challenge.
     """
 
+    # NOTE: Besides the "change email" flow ("CE"), this page can be
+    # reached from the login verification code page ("LI"), when the
+    # user has lost access to his/her email address. In both cases,
+    # the user has already entered the correct password.
     verification_request = LoginVerificationRequest.from_secret(secret)
-    if not (verification_request and verification_request.purpose == "CE"):
+    if not (verification_request and verification_request.purpose in ("CE", "LI")):
         return render_template("report_expired_link.html")
 
     if request.method == "POST":

@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-07 13:24+0200\n"
+"POT-Creation-Date: 2026-12-08 16:22+0200\n"
 "PO-Revision-Date: 2026-03-03 14:02+0200\n"
 "Last-Translator: Evgeni Pandurski <epandurski@gmai.com>\n"
 "Language: bg\n"
@@ -40,12 +40,12 @@ msgstr "Регистрация на нов потребител"
 msgid "New login from %(user_agent)s"
 msgstr "Ново влизане от %(user_agent)s"
 
-#: emails.py:118 emails.py:133 routes.py:766
+#: emails.py:118 emails.py:133 routes.py:770
 #: templates/change_email_login.html:10 templates/choose_new_email.html:4
 msgid "Change Email Address"
 msgstr "Промяна на имейл адрес"
 
-#: emails.py:148 routes.py:844 routes.py:891
+#: emails.py:148 routes.py:848 routes.py:895
 msgid "Change Recovery Code"
 msgstr "Промяна на кода за възстановяване"
 
@@ -59,7 +59,7 @@ msgstr "Изтриване на регистрация"
 msgid "Too many requests from %(remote_ip)s."
 msgstr "Твърде много заявки от %(remote_ip)s."
 
-#: routes.py:375 routes.py:660 routes.py:821
+#: routes.py:375 routes.py:664 routes.py:825
 msgid "The email address is invalid."
 msgstr "Имейл адреса е невалиден."
 
@@ -77,23 +77,23 @@ msgstr "Паролата не трябва да съдържа повече от
 msgid "Passwords do not match."
 msgstr "Паролите не съвпадат."
 
-#: routes.py:507 routes.py:666
+#: routes.py:507 routes.py:670
 msgid "Incorrect recovery code"
 msgstr "Грешен код за възстановяване"
 
-#: routes.py:633 routes.py:951 routes.py:1149
+#: routes.py:633 routes.py:955 routes.py:1153
 msgid "Incorrect email or password"
 msgstr "Грешен имейл или парола"
 
-#: routes.py:762 routes.py:887 routes.py:1004
+#: routes.py:766 routes.py:891 routes.py:1008
 msgid "Incorrect password"
 msgstr "Грешна парола"
 
-#: routes.py:983
+#: routes.py:987
 msgid "You have not confirmed the deletion of your account."
 msgstr "Не сте потвърдили изтриването на вашата регистрация."
 
-#: routes.py:1197
+#: routes.py:1201
 msgid "Invalid verification code"
 msgstr "Грешен код за потвърждение"
 

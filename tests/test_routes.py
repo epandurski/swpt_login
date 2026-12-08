@@ -297,6 +297,62 @@ def test_change_recovery_code(client, db_session, user):
     ).one_or_none()
 
 
+def test_change_email_from_login_verification(mocker, client, db_session, user):
+    @dataclass
+    class LoginRequestMock:
+        fetch = Mock(return_value=(None, None))
+        accept = Mock(return_value="http://example.com/after-login/")
+        challenge_id = "9876"
+
+    mocker.patch(
+        "swpt_login.hydra.LoginRequest",
+        Mock(return_value=LoginRequestMock()),
+    )
+
+    r = client.post(
+        "/login/?login_challenge=9876",
+        data={
+            "email": USER_EMAIL,
+            "password": USER_PASSWORD,
+        },
+    )
+    assert r.status_code == 302
+    r = client.get(r.location)
+    assert r.status_code == 200
+    assert "Enter the verification code" in r.get_data(as_text=True)
+
+    # Follow the "Lost access to your email?" link.
+    match = re.search(
+        r'href="(/login/choose-email/[^"]+)"', r.get_data(as_text=True)
+    )
+    assert match
+    choose_email_location = match[1]
+
+    r = client.get(choose_email_location)
+    assert r.status_code == 200
+    assert "Change Email Address" in r.get_data(as_text=True)
+    assert "Enter your recovery code" in r.get_data(as_text=True)
+    assert "Enter your new email" in r.get_data(as_text=True)
+
+    with mail.record_messages() as outbox:
+        r = client.post(
+            choose_email_location,
+            data={
+                "recovery_code": USER_RECOVERY_CODE,
+                "email": "new-email@example.com",
+            },
+        )
+        assert r.status_code == 302
+        assert len(outbox) == 1
+        assert outbox[0].subject == "Change Email Address"
+        assert "new-email@example.com" in outbox[0].recipients
+
+    # The login verification request has been used up.
+    r = client.get(choose_email_location)
+    assert r.status_code == 200
+    assert "Expired Link" in r.get_data(as_text=True)
+
+
 def test_change_email(mocker, client, db_session, user):
     invalidate_credentials = Mock()
     mocker.patch("swpt_login.hydra.invalidate_credentials", invalidate_credentials)

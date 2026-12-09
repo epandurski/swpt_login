@@ -181,6 +181,15 @@ ALLOW_SIGNUP=True
 # CAPTCHAs. Normally, this should be "True".
 SHOW_CAPTCHA_ON_SIGNUP=True
 
+# The maximum number of sign-up emails per IP address per hour that
+# the server is allowed to send. This serves as a protection against
+# malicious sign-up flooding, in case the CAPTCHA has been broken by
+# AI, for example. The default is 50, however because many network
+# configurations do not preserve the source IP address, you may need
+# to set this to some big number to avoid blocking legitimate sign-up
+# attempts.
+SIGNUP_IP_MAX_EMAILS=10000
+
 # Parameters for hCaptcha. Required if SHOW_CAPTCHA_ON_SIGNUP is
 # "True". You should obtain your own "sitekey"/"sitekey secret" pair
 # from https://www.hcaptcha.com/, and put it here. Note that the

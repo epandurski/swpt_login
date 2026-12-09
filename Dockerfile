@@ -1,6 +1,6 @@
 FROM oryd/hydra:v1.11.10 as hydra-image
 
-FROM python:3.11.18-alpine3.23 AS venv-image
+FROM python:3.12.16-alpine3.24 AS venv-image
 WORKDIR /usr/src/app
 
 ENV POETRY_VERSION="2.1.1"
@@ -29,7 +29,7 @@ RUN poetry config virtualenvs.create false --local \
 
 # This is the final app image. Starting from a clean alpine image, it
 # copies over the previously created virtual environment.
-FROM python:3.11.18-alpine3.23 AS app-image
+FROM python:3.12.16-alpine3.24 AS app-image
 ARG FLASK_APP=swpt_login
 
 ENV FLASK_APP=$FLASK_APP

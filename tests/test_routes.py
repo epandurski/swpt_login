@@ -1,5 +1,7 @@
 import pytest
 import re
+from email import policy
+from email.parser import BytesParser
 from typing import Callable
 from dataclasses import dataclass
 from unittest.mock import Mock
@@ -7,6 +9,14 @@ from swpt_login import redis
 from swpt_login import utils
 from swpt_login import models as m
 from swpt_login.extensions import mail
+
+
+def get_email_text(message):
+    """Decode the plain-text MIME part before extracting links or codes."""
+    parsed = BytesParser(policy=policy.default).parsebytes(message.as_bytes())
+    body = parsed.get_body(preferencelist=("plain",))
+    assert body is not None
+    return body.get_content()
 
 
 def get_cookie(response, name):
@@ -147,7 +157,7 @@ def test_signup(mocker, client, db_session, acitivation_status_code):
         assert "Please check your inbox" in r.get_data(as_text=True)
         assert len(outbox) == 1
         assert outbox[0].subject == "Create a New Account"
-        msg = str(outbox[0])
+        msg = get_email_text(outbox[0])
 
     match = re.search(r"^http://localhost(/login/password/[^/\s]+)", msg, flags=re.M)
     assert match
@@ -202,7 +212,7 @@ def test_change_password(mocker, client, db_session, user):
         assert "Please check your inbox" in r.get_data(as_text=True)
         assert len(outbox) == 1
         assert outbox[0].subject == "Change Account Password"
-        msg = str(outbox[0])
+        msg = get_email_text(outbox[0])
 
     match = re.search(r"^http://localhost(/login/password/[^/\s]+)", msg, flags=re.M)
     assert match
@@ -260,7 +270,7 @@ def test_change_recovery_code(client, db_session, user):
         assert "An email has been sent" in r.get_data(as_text=True)
         assert len(outbox) == 1
         assert outbox[0].subject == "Change Recovery Code"
-        msg = str(outbox[0])
+        msg = get_email_text(outbox[0])
 
     match = re.search(
         r"^http://localhost(/login/recovery-code/[^/\s]+)", msg, flags=re.M
@@ -425,7 +435,7 @@ def test_change_email(mocker, client, db_session, user):
         assert len(outbox) == 1
         assert outbox[0].subject == "Change Email Address"
         assert "new-email@example.com" in outbox[0].recipients
-        msg = str(outbox[0])
+        msg = get_email_text(outbox[0])
 
     match = re.search(
         r"^http://localhost(/login/change-email/[^/\s]+)", msg, flags=re.M
@@ -505,7 +515,7 @@ def test_change_email_failure(mocker, client, db_session, user):
                 "email": "new-email@example.com",
             },
         )
-        msg = str(outbox[0])
+        msg = get_email_text(outbox[0])
 
     match = re.search(
         r"^http://localhost(/login/change-email/[^/\s]+)", msg, flags=re.M
@@ -590,7 +600,7 @@ def test_login_flow(mocker, client, app, db_session, user):
         assert len(outbox) == 1
         assert outbox[0].subject.startswith("New login from")
         assert USER_EMAIL in outbox[0].recipients
-        msg = str(outbox[0])
+        msg = get_email_text(outbox[0])
 
     match = re.search(r"^The login verification code is: (\d+)", msg, flags=re.M)
     assert match
@@ -652,7 +662,7 @@ def test_delete_account(client, db_session, user):
         r = client.get(r.location)
         assert r.status_code == 200
         assert "An email has been sent to" in r.get_data(as_text=True)
-        msg = str(outbox[0])
+        msg = get_email_text(outbox[0])
 
     match = re.search(
         r"^http://localhost(/login/confirm-deletion/[^/\s]+)", msg, flags=re.M

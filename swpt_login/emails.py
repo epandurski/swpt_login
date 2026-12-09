@@ -1,13 +1,34 @@
 import re
+from email.charset import BASE64, Charset
+from email.mime.text import MIMEText
+from email.utils import make_msgid, parseaddr
 from html import escape
 from flask import render_template
 from flask_babel import gettext
-from flask_mail import Message
+from flask_mail import Message as BaseMessage
 from .extensions import mail
 
 PARAGRAPHS_SEPARATOR_REGEX = re.compile(r"(?:\r?\n){2,}", re.MULTILINE)
 SIGNATURE_START_REGEX = re.compile(r"\A-- \r?\n", re.MULTILINE)
 ANCHOR_LINE_REGEX = re.compile(r"\Ahttps?://\S+\Z", re.MULTILINE)
+
+
+class Message(BaseMessage):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        sender_domain = parseaddr(self.sender or "")[1].rpartition("@")[2]
+        if sender_domain:
+            self.msgId = make_msgid(
+                domain=sender_domain.encode("idna").decode("ascii")
+            )
+
+    def _mimetext(self, text: str | None, subtype: str = "plain") -> MIMEText:
+        # Flask-Mail disables UTF-8 body encoding globally. Use a local
+        # charset to keep every text part 7-bit safe, including long URLs,
+        # without requiring 8BITMIME or changing other users of email.charset.
+        charset = Charset(self.charset or "utf-8")
+        charset.body_encoding = BASE64
+        return MIMEText(text or "", _subtype=subtype, _charset=charset)
 
 
 def text_to_html_document(text: str) -> str:

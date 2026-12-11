@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-08 16:22+0200\n"
+"POT-Creation-Date: 2026-12-11 17:18+0200\n"
 "PO-Revision-Date: 2026-03-03 14:02+0200\n"
 "Last-Translator: Evgeni Pandurski <epandurski@gmai.com>\n"
 "Language: bg\n"
@@ -19,37 +19,37 @@ msgstr ""
 msgid "You did not solve the \"I am human\" challenge."
 msgstr "Не сте решили \"Аз съм човек\" пъзела."
 
-#: emails.py:41 templates/report_email_change_failure.html:4
+#: emails.py:62 templates/report_email_change_failure.html:4
 msgid "Duplicate Registration"
 msgstr "Съществуваща регистрация"
 
-#: emails.py:56 routes.py:447
+#: emails.py:77 routes.py:447
 msgid "Change Account Password"
 msgstr "Смяна на потребителска парола"
 
-#: emails.py:71
+#: emails.py:92
 msgid "Changed Account Password"
 msgstr "Променена потребителска парола"
 
-#: emails.py:86 routes.py:445
+#: emails.py:107 routes.py:445
 msgid "Create a New Account"
 msgstr "Регистрация на нов потребител"
 
-#: emails.py:104
+#: emails.py:125
 #, python-format
 msgid "New login from %(user_agent)s"
 msgstr "Ново влизане от %(user_agent)s"
 
-#: emails.py:118 emails.py:133 routes.py:770
+#: emails.py:139 emails.py:154 routes.py:770
 #: templates/change_email_login.html:10 templates/choose_new_email.html:4
 msgid "Change Email Address"
 msgstr "Промяна на имейл адрес"
 
-#: emails.py:148 routes.py:848 routes.py:895
+#: emails.py:169 routes.py:848 routes.py:895
 msgid "Change Recovery Code"
 msgstr "Промяна на кода за възстановяване"
 
-#: emails.py:168 templates/confirm_account_deletion.html:10
+#: emails.py:189 templates/confirm_account_deletion.html:10
 #: templates/confirm_account_deletion.html:55
 msgid "Delete Account"
 msgstr "Изтриване на регистрация"
